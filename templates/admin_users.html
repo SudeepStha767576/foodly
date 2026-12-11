@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Foodly</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="users-container">
+
+    <h1>User Management</h1>
+
+    <p>View and manage registered Foodly users.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h3>Total Registered Users: {{ users|length }}</h3>
+
+    <div class="table-wrapper">
+
+        <table class="users-table">
+
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Registration Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr>
+                    <td>{{ user.user_id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+
+                    <td>
+                        <span class="role">
+                            {{ user.role }}
+                        </span>
+                    </td>
+
+                    <td>{{ user.created_at }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5">No registered users found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="back-link">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

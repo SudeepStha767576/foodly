@@ -1,0 +1,25 @@
+
+ingredient_name,fdc_id,usda_food_name,food_state
+white rice,2512381,"Rice, white, long grain, unenriched, raw",raw
+brown rice,2512380,"Rice, brown, long grain, unenriched, raw",raw
+lentils,2644283,"Lentils, dry",dry
+whole milk,746782,"Milk, whole, 3.25% milkfat, with added vitamin D",fluid
+egg,323604,"Egg, whole, raw, frozen, pasteurized",raw
+tomato,321360,"Tomatoes, grape, raw",raw
+spinach,1999633,"Spinach, baby",raw
+potato,2346401,"Potatoes, russet, without skin, raw",raw
+onion,790646,"Onions, yellow, raw",raw
+carrot,2258586,"Carrots, mature, raw",raw
+peas,2644291,"Peas, green, sweet, canned, sodium added, sugar added, drained and rinsed",canned
+banana,1105314,"Bananas, ripe and slightly ripe, raw",raw
+apple,1750340,"Apples, fuji, with skin, raw",raw
+oats,2346396,"Oats, whole grain, rolled, old fashioned",dry
+chickpeas,2644282,"Chickpeas, (garbanzo beans, bengal gram), dry",dry
+chicken,2646170,"Chicken, breast, boneless, skinless, raw",raw
+cabbage,2346407,"Cabbage, green, raw",raw
+wheat flour,789890,"Flour, wheat, all-purpose, enriched, bleached",dry
+beaten rice,,,"not_found"
+roasted gram flour,,,"not_found"
+bamboo shoots,,,"not_found"
+lemon,,,"not_found"
+papaya,,,"not_found"

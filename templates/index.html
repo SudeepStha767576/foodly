@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodly | Your Personal Meal Planner</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2 class="logo">Foodly.</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+            <a href="{{ url_for('register') }}" class="register-btn">Register</a>
+        </div>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+
+            <p class="tagline">YOUR PERSONAL MEAL PLANNER</p>
+
+            <h1>Eat Better.<br>Live Better.</h1>
+
+            <p class="description">
+                Discover personalized meal recommendations
+                based on your health goals, food preferences,
+                lifestyle and budget.
+            </p>
+
+            <a href="#features" class="main-btn">Explore Foodly →</a>
+
+        </div>
+    </main>
+
+    <section id="about">
+        <h2>About Foodly</h2>
+
+        <p>
+            Foodly helps you discover suitable meals through
+            personalized meal recommendations.
+        </p>
+    </section>
+
+    <section id="features">
+
+        <h2>What Foodly Offers</h2>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <h3>Personalized Meals</h3>
+                <p>Recommendations based on your health goals.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Nutrition Tracking</h3>
+                <p>Explore calories, protein, carbohydrates and fats.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Budget Planning</h3>
+                <p>Find meals that suit your food budget.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Foodly</h2>
+        <p>Your journey towards better eating starts here.</p>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+meal_id,meal_name,meal_type,diet_type,ingredients,estimated_cost,serving_size,allergens
+1,Dal Bhat Tarkari,Lunch,Vegetarian,"Rice, lentils, spinach, potato",100,1 plate,None specified
+2,Vegetable Khichdi,Lunch,Vegetarian,"Rice, lentils, carrot, peas",70,1 bowl,None specified
+3,Roti Tarkari,Breakfast,Vegetarian,"Wheat flour, potato, onion, tomato",60,2 rotis with curry,Gluten
+4,Boiled Eggs and Banana,Breakfast,Non-Vegetarian,"Egg, banana",45,2 eggs and 1 banana,Egg
+5,Chiura and Boiled Eggs,Breakfast,Non-Vegetarian,"Beaten rice, eggs",55,1 plate,Egg
+6,Vegetable Fried Rice,Lunch,Vegetarian,"Rice, carrot, cabbage, onion",75,1 plate,None specified
+7,Oats with Milk and Banana,Breakfast,Vegetarian,"Oats, milk, banana",65,1 bowl,"Milk, oats"
+8,Boiled Chickpeas,Snack,Vegan,"Chickpeas, onion, lemon",35,1 bowl,Legumes
+9,Vegetable Soup,Dinner,Vegan,"Carrot, cabbage, tomato, onion",50,1 bowl,None specified
+10,Chicken Rice,Lunch,Non-Vegetarian,"Rice, chicken, onion, tomato",130,1 plate,None specified
+11,Satu Drink,Snack,Vegan,"Roasted gram flour, water",25,1 glass,Legumes
+12,Egg Omelette and Roti,Breakfast,Non-Vegetarian,"Egg, wheat flour, onion",65,1 serving,"Egg, gluten"
+13,Aloo Tama,Dinner,Vegan,"Potato, bamboo shoots, tomato",55,1 bowl,None specified
+14,Fruit Bowl,Snack,Vegan,"Apple, banana, papaya",50,1 bowl,None specified
+15,Milk and Boiled Egg,Snack,Non-Vegetarian,"Milk, egg",40,1 glass milk and 1 egg,"Milk, egg"

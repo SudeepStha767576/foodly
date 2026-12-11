@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodly - Personalized Meal Plan</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="recommendations-container">
+
+    <h1>Your Personalized Meal Plan</h1>
+
+    <p>
+        Foodly has selected meals based on your profile,
+        food preferences, dietary requirements and budget.
+    </p>
+
+    {% if meal_plan %}
+
+        <div class="plan-summary">
+
+            <h2>Meal Plan Summary</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    <p>Estimated Cost</p>
+                    <h3>Rs. {{ "%.2f"|format(total_cost) }}</h3>
+                </div>
+
+                <div class="summary-item">
+                    <p>Calories</p>
+                    <h3>{{ "%.2f"|format(total_calories) }} kcal</h3>
+                </div>
+
+                <div class="summary-item">
+                    <p>Protein</p>
+                    <h3>{{ "%.2f"|format(total_protein) }} g</h3>
+                </div>
+
+                <div class="summary-item">
+                    <p>Carbohydrates</p>
+                    <h3>{{ "%.2f"|format(total_carbs) }} g</h3>
+                </div>
+
+                <div class="summary-item">
+                    <p>Fat</p>
+                    <h3>{{ "%.2f"|format(total_fat) }} g</h3>
+                </div>
+
+            </div>
+
+            <div class="budget-details">
+
+                <p>
+                    <strong>
+                        {{ budget_type|capitalize }} Budget:
+                    </strong>
+                    Rs. {{ "%.2f"|format(budget_amount) }}
+                </p>
+
+                <p>
+                    <strong>
+                        Daily Allowance for Meal Planning:
+                    </strong>
+                    Rs. {{ "%.2f"|format(daily_budget) }}
+                </p>
+
+                {% if total_cost <= daily_budget %}
+
+                    <p class="budget-status budget-ok">
+                        Your meal plan is within your daily allowance.
+                    </p>
+
+                    <p>
+                        <strong>Remaining Daily Allowance:</strong>
+                        Rs. {{ "%.2f"|format(daily_budget - total_cost) }}
+                    </p>
+
+                {% else %}
+
+                    <p class="budget-status budget-exceeded">
+                        Your meal plan exceeds your daily allowance.
+                    </p>
+
+                    <p>
+                        <strong>Amount Exceeded:</strong>
+                        Rs. {{ "%.2f"|format(total_cost - daily_budget) }}
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <h2>Recommended Meals</h2>
+
+        {% for meal in meal_plan %}
+
+            <div class="meal-section">
+
+                <div class="meal-card">
+
+                    <h2>{{ meal.meal_type }}</h2>
+
+                    <h3>{{ meal.meal_name }}</h3>
+
+                    <p>
+                        <strong>Diet Type:</strong>
+                        {{ meal.diet_type }}
+                    </p>
+
+                    <p>
+                        <strong>Estimated Cost:</strong>
+                        Rs. {{ "%.2f"|format(meal.estimated_cost|float) }}
+                    </p>
+
+                    <p>
+                        <strong>Calories:</strong>
+                        {{ meal.calories_kcal }} kcal
+                    </p>
+
+                    <p>
+                        <strong>Protein:</strong>
+                        {{ meal.protein_g }} g
+                    </p>
+
+                    <p>
+                        <strong>Carbohydrates:</strong>
+                        {{ meal.carbohydrates_g }} g
+                    </p>
+
+                    <p>
+                        <strong>Fat:</strong>
+                        {{ meal.fat_g }} g
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            No suitable meal plan could be generated.
+            Try updating your food preferences or budget.
+        </p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('profile') }}">Back to My Profile</a>
+
+    <br><br>
+
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+meal_id,meal_name,calories_kcal,protein_g,carbohydrates_g,fat_g,status,missing_ingredients
+1,Dal Bhat Tarkari,454.9,15.33,94.16,1.88,Complete,
+2,Vegetable Khichdi,303.86,10.88,61.96,1.39,Complete,
+3,Roti Tarkari,325.22,9.39,68.94,1.52,Complete,
+4,Boiled Eggs and Banana,247.0,13.04,23.91,10.59,Complete,
+5,Chiura and Boiled Eggs,,,,,Incomplete,beaten rice
+6,Vegetable Fried Rice,285.66,5.76,63.57,0.93,Complete,
+7,Oats with Milk and Banana,350.25,12.53,55.12,8.99,Complete,
+8,Boiled Chickpeas,,,,,Incomplete,lemon
+9,Vegetable Soup,50.17,1.26,10.59,0.49,Complete,
+10,Chicken Rice,393.46,28.3,64.16,2.97,Complete,
+11,Satu Drink,,,,,Incomplete,roasted gram flour
+12,Egg Omelette and Roti,340.6,17.92,41.28,11.05,Complete,
+13,Aloo Tama,,,,,Incomplete,bamboo shoots
+14,Fruit Bowl,,,,,Incomplete,papaya
+15,Milk and Boiled Egg,195.0,12.69,9.72,11.55,Complete,

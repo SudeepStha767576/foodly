@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodly - Recommendation History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="history-page">
+
+<div class="history-container">
+
+    <h1>Recommendation History</h1>
+
+    <p>
+        View meal recommendations generated for registered Foodly users.
+    </p>
+
+    <p>
+        <strong>Total records:</strong> {{ recommendations|length }}
+    </p>
+
+    <div class="history-table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Recommendation ID</th>
+                    <th>User ID</th>
+                    <th>Username</th>
+                    <th>Meal Name</th>
+                    <th>Meal Type</th>
+                    <th>Recommended At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if recommendations %}
+
+                    {% for item in recommendations %}
+
+                    <tr>
+                        <td>{{ item.recommendation_id }}</td>
+                        <td>{{ item.user_id }}</td>
+                        <td>{{ item.username }}</td>
+                        <td>{{ item.meal_name }}</td>
+                        <td>{{ item.meal_type }}</td>
+                        <td>{{ item.recommended_at }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="6" class="history-empty">
+                            No recommendation history available yet.
+                        </td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a class="history-back-link" href="{{ url_for('admin_dashboard') }}">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

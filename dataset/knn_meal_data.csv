@@ -1,0 +1,11 @@
+meal_id,meal_name,meal_type,diet_type,estimated_cost,calories_kcal,protein_g,carbohydrates_g,fat_g,meal_type_code,diet_type_code
+1,Dal Bhat Tarkari,Lunch,Vegetarian,100,454.9,15.33,94.16,1.88,2,1
+2,Vegetable Khichdi,Lunch,Vegetarian,70,303.86,10.88,61.96,1.39,2,1
+3,Roti Tarkari,Breakfast,Vegetarian,60,325.22,9.39,68.94,1.52,1,1
+4,Boiled Eggs and Banana,Breakfast,Non-Vegetarian,45,247.0,13.04,23.91,10.59,1,2
+6,Vegetable Fried Rice,Lunch,Vegetarian,75,285.66,5.76,63.57,0.93,2,1
+7,Oats with Milk and Banana,Breakfast,Vegetarian,65,350.25,12.53,55.12,8.99,1,1
+9,Vegetable Soup,Dinner,Vegan,50,50.17,1.26,10.59,0.49,3,3
+10,Chicken Rice,Lunch,Non-Vegetarian,130,393.46,28.3,64.16,2.97,2,2
+12,Egg Omelette and Roti,Breakfast,Non-Vegetarian,65,340.6,17.92,41.28,11.05,1,2
+15,Milk and Boiled Egg,Snack,Non-Vegetarian,40,195.0,12.69,9.72,11.55,4,2

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodly | Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <h1 class="auth-logo">Foodly</h1>
+        <h2>Create Your Account</h2>
+        <p>Join Foodly and start planning healthier meals.</p>
+
+        {% if error %}
+            <div class="register-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                required
+            >
+
+            <label>Gmail Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="example@gmail.com"
+                pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
+                title="Please enter a valid Gmail address ending in @gmail.com"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+                title="Password must be at least 8 characters long and include at least one letter, one number, and one special character."
+                required
+            >
+
+            <small class="password-hint">
+                Password must be at least 8 characters long and include at least one letter, one number, and one special character.
+            </small>
+
+            <button type="submit" class="auth-btn">Create Account</button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

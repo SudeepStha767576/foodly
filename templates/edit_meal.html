@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Meal - Foodly</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <h1>Edit Meal</h1>
+    <p>Update the meal information below.</p>
+
+    <form class="edit-form"
+          method="POST"
+          action="{{ url_for('edit_meal', meal_id=meal.meal_id) }}">
+
+        <label>Meal Name</label>
+        <input type="text" name="meal_name"
+               value="{{ meal.meal_name }}" required>
+
+        <label>Meal Type</label>
+        <select name="meal_type" required>
+            <option value="Breakfast" {% if meal.meal_type == 'Breakfast' %}selected{% endif %}>Breakfast</option>
+            <option value="Lunch" {% if meal.meal_type == 'Lunch' %}selected{% endif %}>Lunch</option>
+            <option value="Dinner" {% if meal.meal_type == 'Dinner' %}selected{% endif %}>Dinner</option>
+            <option value="Snack" {% if meal.meal_type == 'Snack' %}selected{% endif %}>Snack</option>
+        </select>
+
+        <label>Diet Type</label>
+        <select name="diet_type" required>
+            <option value="Vegetarian" {% if meal.diet_type == 'Vegetarian' %}selected{% endif %}>Vegetarian</option>
+            <option value="Non-Vegetarian" {% if meal.diet_type == 'Non-Vegetarian' %}selected{% endif %}>Non-Vegetarian</option>
+            <option value="Vegan" {% if meal.diet_type == 'Vegan' %}selected{% endif %}>Vegan</option>
+        </select>
+
+        <label>Ingredients</label>
+        <textarea name="ingredients" required>{{ meal.ingredients }}</textarea>
+
+        <label>Estimated Cost (NPR)</label>
+        <input type="number" name="estimated_cost"
+               min="0" step="0.01"
+               value="{{ meal.estimated_cost }}" required>
+
+        <label>Calories (kcal)</label>
+        <input type="number" name="calories_kcal"
+               min="0" step="0.01"
+               value="{{ meal.calories_kcal or '' }}" required>
+
+        <label>Protein (g)</label>
+        <input type="number" name="protein_g"
+               min="0" step="0.01"
+               value="{{ meal.protein_g or '' }}" required>
+
+        <label>Carbohydrates (g)</label>
+        <input type="number" name="carbohydrates_g"
+               min="0" step="0.01"
+               value="{{ meal.carbohydrates_g or '' }}" required>
+
+        <label>Fat (g)</label>
+        <input type="number" name="fat_g"
+               min="0" step="0.01"
+               value="{{ meal.fat_g or '' }}" required>
+
+        <label>Serving Size</label>
+        <input type="text" name="serving_size"
+               value="{{ meal.serving_size }}" required>
+
+        <label>Allergens</label>
+        <input type="text" name="allergens"
+               value="{{ meal.allergens or '' }}">
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="{{ url_for('admin_dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

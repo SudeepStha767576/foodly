@@ -1,0 +1,48 @@
+
+meal_id,ingredient_name,quantity_g
+1,white rice,75
+1,lentils,30
+1,spinach,40
+1,potato,80
+2,white rice,50
+2,lentils,25
+2,carrot,30
+2,peas,25
+3,wheat flour,60
+3,potato,100
+3,onion,30
+3,tomato,40
+4,egg,100
+4,banana,100
+5,beaten rice,60
+5,egg,50
+6,white rice,70
+6,carrot,30
+6,cabbage,40
+6,onion,20
+7,oats,40
+7,whole milk,200
+7,banana,80
+8,chickpeas,60
+8,onion,20
+8,lemon,10
+9,carrot,40
+9,cabbage,40
+9,tomato,40
+9,onion,20
+10,white rice,75
+10,chicken,100
+10,onion,20
+10,tomato,40
+11,roasted gram flour,30
+12,egg,100
+12,wheat flour,50
+12,onion,20
+13,potato,100
+13,bamboo shoots,60
+13,tomato,40
+14,apple,60
+14,banana,60
+14,papaya,60
+15,whole milk,200
+15,egg,50
