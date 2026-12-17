@@ -11,77 +11,657 @@
 
 <body>
 
-    <header>
-        <h2 class="logo">Foodly.</h2>
+<!-- NAVIGATION -->
+<header class="home-header">
+    <a href="/" class="logo">Foodly.</a>
 
-        <nav>
-            <a href="/">Home</a>
-            <a href="#about">About</a>
-            <a href="#features">Features</a>
-            <a href="#contact">Contact</a>
-        </nav>
+    <nav class="home-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Try Demo</a>
+        <a href="#contact">Contact</a>
+        <a href="{{ url_for('login') }}" class="nav-login">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-register">Get Started</a>
+    </nav>
+</header>
 
-        <div class="auth-buttons">
-            <a href="{{ url_for('login') }}" class="login-btn">Login</a>
-            <a href="{{ url_for('register') }}" class="register-btn">Register</a>
-        </div>
-    </header>
 
-    <main class="hero">
-        <div class="hero-content">
+<!-- HERO SECTION -->
+<section class="hero-section" id="home">
 
-            <p class="tagline">YOUR PERSONAL MEAL PLANNER</p>
+    <div class="hero-content">
+        <p class="hero-tag">PERSONALIZED MEAL PLANNING</p>
 
-            <h1>Eat Better.<br>Live Better.</h1>
-
-            <p class="description">
-                Discover personalized meal recommendations
-                based on your health goals, food preferences,
-                lifestyle and budget.
-            </p>
-
-            <a href="#features" class="main-btn">Explore Foodly →</a>
-
-        </div>
-    </main>
-
-    <section id="about">
-        <h2>About Foodly</h2>
+        <h1>
+            Eat Better.<br>
+            Spend Smarter.
+        </h1>
 
         <p>
-            Foodly helps you discover suitable meals through
-            personalized meal recommendations.
+            Discover meal recommendations that match your dietary
+            preferences, nutritional needs, and daily food budget.
+            Planning your meals has never been easier.
         </p>
-    </section>
 
-    <section id="features">
+        <div class="hero-buttons">
+            <a href="#demo" class="primary-button">
+                Try Foodly Demo
+            </a>
 
-        <h2>What Foodly Offers</h2>
+            <a href="{{ url_for('register') }}" class="secondary-button">
+                Create Account
+            </a>
+        </div>
 
-        <div class="features">
-
-            <div class="feature-card">
-                <h3>Personalized Meals</h3>
-                <p>Recommendations based on your health goals.</p>
+        <div class="hero-highlights">
+            <div>
+                <strong>Personalized</strong>
+                <span>Meal recommendations</span>
             </div>
 
-            <div class="feature-card">
-                <h3>Nutrition Tracking</h3>
-                <p>Explore calories, protein, carbohydrates and fats.</p>
+            <div>
+                <strong>Budget-based</strong>
+                <span>Affordable meal planning</span>
             </div>
 
-            <div class="feature-card">
-                <h3>Budget Planning</h3>
-                <p>Find meals that suit your food budget.</p>
+            <div>
+                <strong>Nutrition-focused</strong>
+                <span>Know what you eat</span>
             </div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85"
+            alt="Healthy meal with vegetables and nutritious food"
+            loading="eager"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'; this.parentElement.classList.add('image-failed');"
+        >
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-image">
+        <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85"
+            alt="Healthy food in a bowl"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'; this.parentElement.classList.add('image-failed');"
+        >
+    </div>
+
+    <div class="about-content">
+        <p class="section-tag">ABOUT FOODLY</p>
+
+        <h2>Meal planning made personal.</h2>
+
+        <p>
+            Foodly is a personalized meal planning web application
+            designed to help users make informed food choices.
+        </p>
+
+        <p>
+            It considers your dietary preferences, food budget, meal
+            routine, and nutritional requirements to recommend suitable
+            meals.
+        </p>
+
+        <p>
+            Whether you want to manage your food expenses or make
+            healthier choices, Foodly helps you plan meals according
+            to your needs.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="primary-button">
+            Start Planning
+        </a>
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+        <p class="section-tag">WHAT FOODLY OFFERS</p>
+        <h2>Plan meals around your needs.</h2>
+
+        <p>
+            Foodly combines meal recommendations with your personal
+            preferences and budget.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🍽️</div>
+            <h3>Personalized Recommendations</h3>
+            <p>
+                Get meal suggestions based on your dietary preferences
+                and selected meal routine.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Budget Management</h3>
+            <p>
+                Explore meal combinations according to your available
+                food budget.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🥗</div>
+            <h3>Nutrition Information</h3>
+            <p>
+                View nutritional information such as calories, protein,
+                carbohydrates, and fat.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Smart Meal Suggestions</h3>
+            <p>
+                Discover meals with similar nutritional values,
+                costs, and other characteristics.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3>Dietary Preferences</h3>
+            <p>
+                Explore meal suggestions based on vegetarian and
+                non-vegetarian preferences.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Flexible Meal Routine</h3>
+            <p>
+                Choose a meal routine that suits your daily eating
+                schedule.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+
+    <div class="section-heading">
+        <p class="section-tag">HOW IT WORKS</p>
+        <h2>Three steps to smarter meal planning.</h2>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Share Your Preferences</h3>
+            <p>
+                Enter your dietary preference, food budget, and
+                preferred meal routine.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Get Recommendations</h3>
+            <p>
+                Foodly uses your preferences to identify suitable
+                meals from its dataset.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Explore Your Meal Plan</h3>
+            <p>
+                Review recommended meals, their estimated costs,
+                and nutritional information.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INTERACTIVE DEMO SECTION -->
+<section class="demo-section" id="demo">
+
+    <div class="section-heading">
+        <p class="section-tag">TRY FOODLY</p>
+
+        <h2>Experience your meal plan.</h2>
+
+        <p>
+            Try a sample meal plan without creating an account.
+            Select your preferences and see what Foodly recommends.
+        </p>
+    </div>
+
+    <div class="demo-container">
+
+        <!-- DEMO FORM -->
+        <div class="demo-form-card">
+
+            <h3>Create Your Sample Meal Plan</h3>
+
+            <p class="demo-description">
+                Enter your preferences to generate a sample
+                personalized meal plan.
+            </p>
+
+            <form
+                method="POST"
+                action="{{ url_for('demo') }}"
+                id="demoForm"
+            >
+
+                <div class="form-group">
+                    <label for="diet_type">Dietary Preference</label>
+
+                    <select name="diet_type" id="diet_type" required>
+                        <option value="Vegetarian" selected>
+                            Vegetarian
+                        </option>
+
+                        <option value="Non-Vegetarian">
+                            Non-Vegetarian
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Daily Food Budget (Rs.)</label>
+
+                    <input
+                        type="number"
+                        id="budget"
+                        name="budget"
+                        min="1"
+                        step="1"
+                        value="250"
+                        placeholder="Enter your budget"
+                        required
+                    >
+
+                    <small>
+                        Enter the maximum amount you want to spend
+                        on your sample daily meal plan.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="meal_routine">Meal Routine</label>
+
+                    <select name="meal_routine" id="meal_routine" required>
+                        <option value="2 Meals">2 Meals</option>
+                        <option value="3 Meals" selected>3 Meals</option>
+                        <option value="3 Meals + Snacks">
+                            3 Meals + Snacks
+                        </option>
+                    </select>
+                </div>
+
+                <button
+                    type="submit"
+                    class="demo-button"
+                    id="demoSubmitButton"
+                >
+                    Generate Sample Meal Plan
+                </button>
+
+            </form>
+
+            <p class="demo-note">
+                No login required. This is a sample demonstration
+                of Foodly's meal recommendation feature.
+            </p>
 
         </div>
-    </section>
 
-    <section id="contact">
-        <h2>Contact Foodly</h2>
-        <p>Your journey towards better eating starts here.</p>
-    </section>
+
+        <!-- DEMO RESULTS -->
+        <div
+            id="demoOutput"
+            class="demo-output"
+            aria-live="polite"
+        >
+
+            {% if demo_error %}
+
+                <div class="demo-error">
+                    <h3>Unable to Generate Meal Plan</h3>
+                    <p>{{ demo_error }}</p>
+                </div>
+
+            {% elif demo_plan is defined and demo_plan %}
+
+                <div class="demo-results">
+
+                    <div class="demo-result-heading">
+                        <h3>Your Sample Meal Plan 🍽️</h3>
+                        <p>
+                            Here are the meals selected based on
+                            your preferences and budget.
+                        </p>
+                    </div>
+
+                    <div class="demo-meals-list">
+
+                        {% for meal in demo_plan %}
+
+                            <div class="demo-meal-card">
+
+                                <div class="demo-meal-information">
+
+                                    <span class="demo-meal-type">
+                                        {{ meal.meal_type }}
+                                    </span>
+
+                                    <h4>{{ meal.meal_name }}</h4>
+
+                                    <p>
+                                        {{ meal.ingredients or "Meal recommendation" }}
+                                    </p>
+
+                                </div>
+
+                                <div class="demo-meal-price">
+                                    Rs. {{ "%.2f"|format(meal.estimated_cost|float) }}
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- NUTRITION SUMMARY -->
+                    <div class="demo-summary">
+
+                        <h4>Daily Nutrition Summary</h4>
+
+                        <div class="demo-budget-summary">
+
+                            <div>
+                                <span>Total Cost</span>
+                                <strong>
+                                    Rs. {{ "%.2f"|format(demo_total|float) }}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Daily Budget</span>
+                                <strong>
+                                    Rs. {{ "%.2f"|format(demo_budget|float) }}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Calories</span>
+                                <strong>
+                                    {{ "%.1f"|format(demo_calories|float) }} kcal
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Protein</span>
+                                <strong>
+                                    {{ "%.1f"|format(demo_protein|float) }} g
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Carbohydrates</span>
+                                <strong>
+                                    {{ "%.1f"|format(demo_carbs|float) }} g
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Fat</span>
+                                <strong>
+                                    {{ "%.1f"|format(demo_fat|float) }} g
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        {% if demo_budget_exceeded %}
+                            <p class="demo-budget-warning">
+                                Your selected meal plan exceeds your budget.
+                            </p>
+                        {% else %}
+                            <p class="demo-budget-success">
+                                Your meal plan is within your budget!
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="demo-result-actions">
+                        <p>
+                            Want a meal plan based on your personal
+                            health profile and preferences?
+                        </p>
+
+                        <a href="{{ url_for('register') }}" class="primary-button">
+                            Create Your Account
+                        </a>
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="demo-placeholder">
+
+                    <div class="demo-placeholder-icon">🍽️</div>
+
+                    <h3>Your meal plan will appear here.</h3>
+
+                    <p>
+                        Select your preferences and click
+                        "Generate Sample Meal Plan" to see your recommendations.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+
+    <p class="section-tag">READY TO GET STARTED?</p>
+
+    <h2>Your food choices. Your budget. Your plan.</h2>
+
+    <p>
+        Create your Foodly account and explore personalized
+        meal recommendations.
+    </p>
+
+    <a href="{{ url_for('register') }}" class="primary-button">
+        Create Your Account
+    </a>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+
+    <div>
+        <p class="section-tag">FOODLY</p>
+        <h2>Plan smarter. Eat better.</h2>
+
+        <p>
+            A personalized approach to everyday meal planning.
+        </p>
+    </div>
+
+    <div class="contact-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Try Demo</a>
+        <a href="{{ url_for('login') }}">Login</a>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="home-footer">
+
+    <p>© 2026 Foodly. All rights reserved.</p>
+
+    <p>Personalized Meal Planning</p>
+
+</footer>
+
+
+<!-- DEMO AJAX SCRIPT -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const demoForm = document.getElementById("demoForm");
+    const demoOutput = document.getElementById("demoOutput");
+    const submitButton = document.getElementById("demoSubmitButton");
+
+    if (!demoForm || !demoOutput || !submitButton) {
+        return;
+    }
+
+    demoForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!demoForm.reportValidity()) {
+            return;
+        }
+
+        const originalButtonText = submitButton.textContent;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Generating Your Meal Plan...";
+
+        demoOutput.innerHTML = `
+            <div class="demo-loading">
+                <div class="demo-loader"></div>
+                <h3>Preparing your meal plan...</h3>
+                <p>Finding meals based on your preferences and budget.</p>
+            </div>
+        `;
+
+        try {
+
+            const formData = new FormData(demoForm);
+
+            const response = await fetch(demoForm.action, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    "Accept": "text/html"
+                }
+            });
+
+            const responseText = await response.text();
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to generate your meal plan. Please try again."
+                );
+            }
+
+            const parser = new DOMParser();
+
+            const newDocument = parser.parseFromString(
+                responseText,
+                "text/html"
+            );
+
+            const newOutput = newDocument.getElementById("demoOutput");
+
+            if (!newOutput) {
+                throw new Error(
+                    "The server did not return the meal plan section. Check the Flask demo route."
+                );
+            }
+
+            demoOutput.innerHTML = newOutput.innerHTML;
+
+            const results = demoOutput.querySelector(".demo-results");
+            const error = demoOutput.querySelector(".demo-error");
+
+            if (results || error) {
+                setTimeout(function () {
+                    demoOutput.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }, 150);
+            }
+
+        } catch (error) {
+
+            demoOutput.innerHTML = `
+                <div class="demo-error">
+                    <h3>Something went wrong</h3>
+                    <p>${escapeHTML(error.message)}</p>
+                </div>
+            `;
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+
+        }
+
+    });
+
+
+    function escapeHTML(value) {
+
+        const element = document.createElement("div");
+        element.textContent = value;
+
+        return element.innerHTML;
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>

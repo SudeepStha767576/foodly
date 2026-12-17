@@ -1,65 +1,101 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Foodly | Login</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-<body class="auth-page">
+<body>
 
-    <div class="auth-container">
+    <main class="auth-page">
 
-        <h1 class="auth-logo">Foodly</h1>
-        <h2>Welcome Back!</h2>
-        <p>Login to continue your healthy meal journey.</p>
+        <section class="auth-card">
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="flash-message">
-                        {{ message }}
-                    </div>
-                {% endfor %}
+            <h1>Welcome Back!</h1>
+
+            <p class="auth-subtitle">
+                Log in to your Foodly account to access your personalized meal plans.
+            </p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Login Error -->
+            {% if error %}
+                <div class="auth-error">
+                    {{ error }}
+                </div>
             {% endif %}
-        {% endwith %}
 
-        {% if error %}
-            <div class="login-error">
-                {{ error }}
-            </div>
-        {% endif %}
+            <!-- Login Form -->
+            <form method="POST"
+                  action="{{ url_for('login') }}"
+                  class="auth-form">
 
-        <form method="POST" action="{{ url_for('login') }}">
+                <label for="email">
+                    Email Address
+                </label>
 
-            <label>Gmail Address</label>
-            <input
-                type="email"
-                name="email"
-                placeholder="Enter your Gmail address"
-                required
-            >
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required
+                    autocomplete="email"
+                >
 
-            <label>Password</label>
-            <input
-                type="password"
-                name="password"
-                placeholder="Enter your password"
-                required
-            >
+                <label for="password">
+                    Password
+                </label>
 
-            <button type="submit" class="auth-btn">Login</button>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
 
-        </form>
+                <div class="auth-links">
+                    <a href="{{ url_for('forgot_password') }}">
+                        Forgot Password?
+                    </a>
+                </div>
 
-        <p class="auth-switch">
-            Don't have an account?
-            <a href="{{ url_for('register') }}">Create Account</a>
-        </p>
+                <button type="submit" class="auth-button">
+                    Login
+                </button>
 
-    </div>
+            </form>
+
+            <!-- Registration Link -->
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">
+                    Register here
+                </a>
+            </p>
+
+        </section>
+
+    </main>
 
 </body>
 </html>

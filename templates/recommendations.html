@@ -22,6 +22,18 @@
         food preferences, dietary requirements and budget.
     </p>
 
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
     {% if meal_plan %}
 
         <div class="plan-summary">
@@ -87,7 +99,7 @@
                 {% else %}
 
                     <p class="budget-status budget-exceeded">
-                        Your meal plan exceeds your daily allowance.
+                        Warning: Your meal plan exceeds your daily allowance.
                     </p>
 
                     <p>

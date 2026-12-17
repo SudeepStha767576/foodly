@@ -4,129 +4,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foodly | Personalized Meal Planner</title>
+    <title>Foodly | Your Profile</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body class="auth-page">
 
-<div class="profile-container">
+<div class="foodly-profile">
 
-    <h1 class="auth-logo">Foodly</h1>
-    <h2>Personalized Meal Planner</h2>
+    <!-- HEADER -->
+    <header class="profile-header">
 
-    <p>Enter your personal details, food preferences and budget to get meal recommendations tailored to your needs.</p>
+        <div class="brand">Foodly.</div>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <div class="{% if category == 'success' %}success-message{% else %}register-error{% endif %}">
-                {{ message }}
+        <h1>Let's personalise your meals 🌿</h1>
+
+        <p>
+            Tell us a little about yourself, your food preferences
+            and your lifestyle. We'll use your information to find
+            meal recommendations that suit your needs and budget.
+        </p>
+
+        <div class="profile-user">
+            Logged in as <strong>{{ session.get('username', '') }}</strong>
+        </div>
+
+    </header>
+
+    <!-- PROFILE FORM -->
+    <main class="profile-card">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {% if category == 'success' %}success-message{% else %}register-error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('profile') }}">
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="section-icon">👤</div>
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Let's get to know you better.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="1"
+                            value="{{ profile.age if profile and profile.age is not none else '' }}"
+                            placeholder="Enter your age">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="">Select gender</option>
+                            {% for item in ['Male', 'Female', 'Other'] %}
+                                <option value="{{ item }}" {% if profile and profile.gender == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Height (cm)</label>
+                        <input type="number" step="0.01" name="height_cm"
+                            value="{{ profile.height_cm if profile and profile.height_cm is not none else '' }}"
+                            placeholder="e.g. 165">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" step="0.01" name="weight_kg"
+                            value="{{ profile.weight_kg if profile and profile.weight_kg is not none else '' }}"
+                            placeholder="e.g. 60">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Activity Level</label>
+                        <select name="activity_level">
+                            <option value="">Select activity level</option>
+                            {% for item in ['Sedentary', 'Lightly Active', 'Moderately Active', 'Very Active'] %}
+                                <option value="{{ item }}" {% if profile and profile.activity_level == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Health Goal</label>
+                        <select name="health_goal">
+                            <option value="">Select your goal</option>
+                            {% for item in ['Weight Loss', 'Weight Gain', 'Muscle Gain', 'Maintain Weight', 'Healthy Eating'] %}
+                                <option value="{{ item }}" {% if profile and profile.health_goal == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FOOD PREFERENCES -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="section-icon">🥑</div>
+                    <div>
+                        <h2>Food Preferences</h2>
+                        <p>Tell us what you enjoy eating.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label>Diet Type</label>
+                        <select name="diet_type">
+                            <option value="">Select diet type</option>
+                            {% for item in ['Vegetarian', 'Non-Vegetarian', 'Vegan', 'No Preference'] %}
+                                <option value="{{ item }}" {% if profile and profile.diet_type == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Foods</label>
+                        <textarea name="preferred_foods"
+                            placeholder="Foods you like">{{ profile.preferred_foods if profile and profile.preferred_foods else '' }}</textarea>
+                        <span class="form-note">Example: Rice, eggs, fruits, vegetables</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Disliked Foods</label>
+                        <textarea name="disliked_foods"
+                            placeholder="Foods you dislike">{{ profile.disliked_foods if profile and profile.disliked_foods else '' }}</textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Food Allergies</label>
+                        <textarea name="allergies"
+                            placeholder="Mention any food allergies">{{ profile.allergies if profile and profile.allergies else '' }}</textarea>
+                        <span class="form-note">Mention any ingredients you need to avoid.</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FOOD BUDGET -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="section-icon">💰</div>
+                    <div>
+                        <h2>Your Food Budget</h2>
+                        <p>We'll consider your budget when suggesting meals.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Budget Type</label>
+                        <select name="budget_type">
+                            <option value="">Select budget type</option>
+                            {% for item in ['Daily', 'Weekly', 'Monthly'] %}
+                                <option value="{{ item }}" {% if profile and profile.budget_type == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Budget Amount (Rs.)</label>
+                        <input type="number" step="0.01" name="budget_amount"
+                            value="{{ profile.budget_amount if profile and profile.budget_amount is not none else '' }}"
+                            placeholder="Enter your food budget">
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MEAL ROUTINE -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="section-icon">🍽️</div>
+                    <div>
+                        <h2>Meal Routine</h2>
+                        <p>Choose how you usually organise your meals.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label>How many meals do you prefer?</label>
+                        <select name="meal_routine">
+                            <option value="">Select meal routine</option>
+                            {% for item in ['3 Meals', '3 Meals + Snacks', '2 Meals', 'Flexible'] %}
+                                <option value="{{ item }}" {% if profile and profile.meal_routine == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SUBMIT BUTTON -->
+            <div class="submit-area">
+
+                <button type="submit" class="profile-submit">
+                    Get My Meal Recommendations →
+                </button>
+
+                <p class="submit-note">
+                    Your information helps Foodly personalise your meal plan.
+                </p>
+
             </div>
-        {% endfor %}
-    {% endwith %}
 
-    <form method="POST" action="{{ url_for('profile') }}">
+        </form>
 
-        <label>Age</label>
-        <input type="number" name="age" min="1"
-               value="{{ profile.age if profile and profile.age is not none else '' }}"
-               placeholder="Enter your age">
+    </main>
 
-        <label>Gender</label>
-        <select name="gender">
-            <option value="">Select gender</option>
-            {% for item in ['Male', 'Female', 'Other'] %}
-                <option value="{{ item }}" {% if profile and profile.gender == item %}selected{% endif %}>
-                    {{ item }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <label>Height (cm)</label>
-        <input type="number" step="0.01" name="height_cm"
-               value="{{ profile.height_cm if profile and profile.height_cm is not none else '' }}"
-               placeholder="Enter your height">
-
-        <label>Weight (kg)</label>
-        <input type="number" step="0.01" name="weight_kg"
-               value="{{ profile.weight_kg if profile and profile.weight_kg is not none else '' }}"
-               placeholder="Enter your weight">
-
-        <label>Health Goal</label>
-        <select name="health_goal">
-            <option value="">Select your goal</option>
-            {% for item in ['Weight Loss', 'Weight Gain', 'Muscle Gain', 'Maintain Weight', 'Healthy Eating'] %}
-                <option value="{{ item }}" {% if profile and profile.health_goal == item %}selected{% endif %}>
-                    {{ item }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <label>Diet Type</label>
-        <select name="diet_type">
-            <option value="">Select diet type</option>
-            {% for item in ['Vegetarian', 'Non-Vegetarian', 'Vegan', 'No Preference'] %}
-                <option value="{{ item }}" {% if profile and profile.diet_type == item %}selected{% endif %}>
-                    {{ item }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <label>Preferred Foods</label>
-        <textarea name="preferred_foods" placeholder="Foods you like">{{ profile.preferred_foods if profile and profile.preferred_foods else '' }}</textarea>
-
-        <label>Disliked Foods</label>
-        <textarea name="disliked_foods" placeholder="Foods you dislike">{{ profile.disliked_foods if profile and profile.disliked_foods else '' }}</textarea>
-
-        <label>Food Allergies</label>
-        <textarea name="allergies" placeholder="Mention any food allergies">{{ profile.allergies if profile and profile.allergies else '' }}</textarea>
-
-        <label>Budget Type</label>
-        <select name="budget_type">
-            <option value="">Select budget type</option>
-            {% for item in ['Daily', 'Weekly', 'Monthly'] %}
-                <option value="{{ item }}" {% if profile and profile.budget_type == item %}selected{% endif %}>
-                    {{ item }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <label>Budget Amount (Rs.)</label>
-        <input type="number" step="0.01" name="budget_amount"
-               value="{{ profile.budget_amount if profile and profile.budget_amount is not none else '' }}"
-               placeholder="Enter your food budget">
-
-        <label>Activity Level</label>
-        <select name="activity_level">
-            <option value="">Select activity level</option>
-            {% for item in ['Sedentary', 'Lightly Active', 'Moderately Active', 'Very Active'] %}
-                <option value="{{ item }}" {% if profile and profile.activity_level == item %}selected{% endif %}>
-                    {{ item }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <label>Meal Routine</label>
-        <select name="meal_routine">
-            <option value="">Select meal routine</option>
-            {% for item in ['3 Meals', '3 Meals + Snacks', '2 Meals', 'Flexible'] %}
-                <option value="{{ item }}" {% if profile and profile.meal_routine == item %}selected{% endif %}>
-                    {{ item }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <button type="submit" class="auth-btn">
-            Calculate My Meal
-        </button>
-
-    </form>
-
-    <p class="auth-switch">
+    <!-- FOOTER -->
+    <footer class="profile-footer">
         Logged in as {{ session.get('username', '') }}
-        | <a href="{{ url_for('logout') }}">Logout</a>
-    </p>
+        &nbsp; | &nbsp;
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </footer>
 
 </div>
 
